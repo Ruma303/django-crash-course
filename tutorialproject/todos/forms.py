@@ -1,6 +1,14 @@
 from django import forms
 
+from .models import Todo
+
 class PersonForm(forms.Form):
-  name = forms.CharField(max_length=100, required=True, label='Your name here...')
-  age = forms.CharField(max_length=100, required=False, label='Your age here...')
-  job = forms.CharField(max_length=100, required=False, label='Your job here...')
+    name = forms.CharField(max_length=100, required=True, label="Your name here...")
+    age = forms.CharField(max_length=100, required=False, label="Your age here...")
+    job = forms.CharField(max_length=100, required=False, label="Your job here...")
+
+class TodoForm(forms.ModelForm):
+    class Meta:
+        model = Todo
+        fields = ["title", "description", "done", "deadline", "priority"]
+        widgets = {"deadline": forms.DateInput(attrs={"type": "date"})}

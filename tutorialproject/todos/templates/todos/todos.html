@@ -1,0 +1,23 @@
+{% extends 'todos/base.html' %}
+{% block title %}Todos{% endblock %}
+{% block content %}
+<form method="post">
+    {% csrf_token %} {{form.as_p}}
+    <button type="submit">Create Todo</button>
+</form>
+
+<div>
+  <h2>Your Todos</h2>
+  <ul>
+      {% for todo in todos %}
+      <li>
+          <b>{{todo.id}} - {{todo.title}}</b>:
+          <span>Status: {{todo.done}}</span>
+          {% if todo.owner is not None and todo.owner.name != '' %}
+            <span>- Owned by: {{todo.owner.name}}</span>
+          {% endif %}
+      </li>
+      {% endfor %}
+  </ul>
+</div>
+{% endblock %}
