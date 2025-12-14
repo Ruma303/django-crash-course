@@ -1,0 +1,23 @@
+{% extends 'todos/base.html' %}
+
+{% block title %}Template{% endblock %}
+
+{% block content %}
+<ul>
+    {% for skill in skills %}
+    <li>
+        {% if skill == "sql" %}
+          {{skill|upper}}
+        {% else %}
+          {{ skill }}
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+
+{% if skills|length > 3 %}
+<p>Wow, {{skill}} you have a lot of skills</p>
+{% elif 'Django' in skills %}
+<p>You know Django? That's useful!</p>
+{% endif %}
+{% endblock %}
