@@ -72,7 +72,7 @@ def todos(request):
 
 def person_details(request, person_id):
     person = Person.objects.filter(id=person_id).first()
-    return render("todos/person_details.html", {"person": person})
+    return render(request, "todos/person_details.html", {"person": person})
 
 
 def toggle_todo_status(request, todo_id):
